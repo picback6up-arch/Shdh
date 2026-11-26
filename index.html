@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nalanda: The Ancient University of Bihar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,800;1,400&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1B2340;      /* dusk sky over the ruins */
+  --brick:#8C3A2B;      /* Nalanda red brick */
+  --brick-d:#5E2219;
+  --lawn:#46663A;       /* the grass between the monasteries */
+  --stone:#E4E0D3;      /* weathered stone */
+  --paper:#F7F5EE;
+  --lotus:#E6A93A;      /* saffron / lotus gold */
+  --ink:#1E1B18;
+  --serif:'Spectral',Georgia,'Times New Roman',serif;
+  --sans:'Hind','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:1.06rem;line-height:1.7;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lotus);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.15}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:10;background:rgba(27,35,64,.96);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;gap:1.4rem;align-items:center;overflow-x:auto;padding-top:.7rem;padding-bottom:.7rem;white-space:nowrap}
+nav b{font-family:var(--serif);color:var(--lotus);font-size:1.2rem;margin-right:auto}
+nav a{color:var(--stone);text-decoration:none;font-size:.95rem;font-weight:500}
+nav a:hover{color:var(--lotus)}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,var(--night) 0%,#2B2F55 55%,#6B3A44 100%);color:var(--stone);padding:5rem 0 0;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+.hero small{font-size:1.05rem;color:var(--lotus);letter-spacing:.02em}
+.hero h1{font-size:clamp(3.4rem,13vw,8.5rem);font-weight:800;color:#fff;letter-spacing:-.02em;margin:.4rem 0 1rem}
+.hero p{max-width:34rem;font-size:1.2rem;color:#D6D2E0}
+.sun{position:absolute;right:12%;top:18%;width:min(26vw,220px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#F6D27A 0%,var(--lotus) 60%,rgba(230,169,58,0) 72%);opacity:.9}
+.ruins{display:block;width:100%;height:auto;margin-top:3rem;position:relative;z-index:1}
+
+/* SECTIONS */
+section{padding:4.5rem 0}
+section.alt{background:var(--stone)}
+section.dark{background:var(--night);color:var(--stone)}
+section.dark h2{color:#fff}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem;color:var(--brick-d)}
+.lead{font-family:var(--serif);font-size:1.3rem;max-width:42rem;margin-bottom:2rem}
+p+p{margin-top:1rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+
+/* FACT STRIP */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border-left:4px solid var(--brick);margin-top:2rem}
+.facts div{padding:.4rem 1.2rem}
+.facts dt{font-family:var(--serif);font-weight:800;font-size:1.5rem;color:var(--brick)}
+.facts dd{font-size:.95rem}
+
+/* TIMELINE (true sequence) */
+.tl{list-style:none;border-left:3px solid var(--lotus);margin-left:.5rem}
+.tl li{position:relative;padding:0 0 1.8rem 1.8rem}
+.tl li::before{content:"";position:absolute;left:-11px;top:.55rem;width:19px;height:19px;border-radius:50%;background:var(--night);border:3px solid var(--lotus)}
+.tl b{font-family:var(--serif);font-size:1.25rem;color:#fff;display:block}
+.tl span{color:#C9C6D6}
+
+/* LIBRARY */
+.lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:1.5rem}
+.lib article{background:var(--paper);border-top:6px solid var(--brick);padding:1.4rem 1.4rem 1.6rem}
+.lib article:nth-child(2){border-top-color:var(--lotus);padding-bottom:3rem}
+.lib article:nth-child(3){border-top-color:var(--lawn)}
+.lib h3{font-size:1.4rem;margin-bottom:.5rem}
+.lib em{font-style:italic;color:#6a5f55;display:block;font-size:.95rem;margin-bottom:.6rem}
+
+/* SUBJECT TABS */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 1rem}
+.tabs button{font:inherit;font-weight:600;padding:.55rem 1.1rem;border:2px solid var(--brick);background:transparent;color:var(--brick-d);cursor:pointer;border-radius:999px}
+.tabs button[aria-selected="true"]{background:var(--brick);color:#fff}
+.panel{background:var(--paper);padding:1.6rem;border-left:6px solid var(--lawn);min-height:9rem;max-width:44rem}
+.panel h3{margin-bottom:.4rem;font-size:1.5rem}
+
+/* VOICES */
+blockquote{font-family:var(--serif);font-style:italic;font-size:1.25rem;border-left:4px solid var(--lotus);padding-left:1.2rem;margin:1.2rem 0}
+blockquote cite{display:block;font-style:normal;font-family:var(--sans);font-size:.95rem;color:#A9A6BE;margin-top:.4rem}
+
+/* VISIT */
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:1.5rem}
+.visit div{border:2px solid var(--lawn);padding:1.2rem}
+.visit h3{font-size:1.2rem;color:var(--lawn);margin-bottom:.3rem}
+
+footer{background:var(--brick-d);color:var(--stone);padding:2.5rem 0;font-size:.95rem}
+@media(prefers-reduced-motion:no-preference){
+  .sun{animation:rise 2.4s ease-out both}
+  @keyframes rise{from{transform:translateY(90px);opacity:0}to{transform:none;opacity:.9}}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Nalanda</b>
+  <a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#library">Library</a><a href="#learning">Learning</a><a href="#voices">Voices</a><a href="#visit">Visit</a>
+</div></nav>
+
+<header class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <small>Bihar, India · c. 427 CE to the 1190s</small>
+    <h1>Nalanda</h1>
+    <p>For about 800 years, monks and scholars from across Asia came here to study, debate and copy books. It was one of the first great residential universities in the world.</p>
+  </div>
+  <!-- brick ruins silhouette -->
+  <svg class="ruins" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect y="170" width="1200" height="50" fill="#46663A"/>
+    <g fill="#8C3A2B">
+      <path d="M60 170V110h40V90h40v20h30v60z"/>
+      <path d="M200 170V120h30V100h110v20h30v50z"/>
+      <path d="M470 170V70h30V50h40V30h40v20h40v20h30v100z"/>
+      <path d="M700 170V125h40V105h120v20h40v45z"/>
+      <path d="M960 170V95h35V75h70v20h35v75z"/>
+    </g>
+    <g fill="#5E2219">
+      <path d="M520 170v-45a30 30 0 0 1 60 0v45z"/>
+      <path d="M250 170v-30a22 22 0 0 1 44 0v30z"/>
+      <path d="M760 170v-28a20 20 0 0 1 40 0v28z"/>
+      <path d="M1010 170v-40a24 24 0 0 1 48 0v40z"/>
+    </g>
+    <g fill="#D8A24A"><path d="M536 24l14-24 14 24z"/></g>
+  </svg>
+</header>
+
+<section id="story">
+  <div class="wrap">
+    <h2>A university with no gates left, and no equal then</h2>
+    <p class="lead">Nalanda was a Buddhist monastic centre of learning in the old kingdom of Magadha, in present-day Bihar. Students lived, studied and argued in the same walled campus of red-brick monasteries, temples and lecture halls.</p>
+    <div class="cols">
+      <div>
+        <p>Tradition credits the Gupta emperor Kumaragupta I with founding it in the 5th century CE. Later rulers, including the Pala kings, supported it with land grants, villages for its upkeep and new buildings.</p>
+        <p>Students came from China, Korea, Japan, Tibet, Sri Lanka and South-East Asia. Admission was said to be hard, and entrants had to hold their own in debate at the gate.</p>
+      </div>
+      <div>
+        <p>The curriculum was centred on Buddhist philosophy, but it was not narrow. Records mention logic, grammar, medicine, astronomy, mathematics and the Vedas being studied alongside it.</p>
+        <p>The site was recognised as a UNESCO World Heritage Site in 2016.</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>~800 years</dt><dd>of teaching, from the 5th to the late 12th century</dd></div>
+      <div><dt>Up to 10,000</dt><dd>students and about 2,000 teachers, as reported by Xuanzang</dd></div>
+      <div><dt>11 monasteries</dt><dd>and 5 major temples excavated at the site</dd></div>
+      <div><dt>UNESCO 2016</dt><dd>World Heritage inscription</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="timeline" class="dark">
+  <div class="wrap">
+    <h2>From founding to rediscovery</h2>
+    <ol class="tl">
+      <li><b>c. 427 CE: Founded</b><span>Kumaragupta I of the Gupta dynasty is traditionally credited with establishing the first monastery.</span></li>
+      <li><b>7th century: The Chinese pilgrims</b><span>Xuanzang studies and later teaches here. Yijing follows and writes about daily life in the monasteries.</span></li>
+      <li><b>8th to 12th century: Pala patronage</b><span>The Pala kings expand the campus. Nalanda connects with Buddhist centres in Tibet and South-East Asia.</span></li>
+      <li><b>c. 1193: Destruction</b><span>Forces under Bakhtiyar Khalji sack Nalanda. The library is said to have burned for days, though historians still debate the details.</span></li>
+      <li><b>1812 to 1861: Rediscovery</b><span>Francis Buchanan-Hamilton notes the mounds, and Alexander Cunningham identifies them as Nalanda.</span></li>
+      <li><b>1915 to 1982: Excavation</b><span>The Archaeological Survey of India uncovers the monasteries, temples and stupas.</span></li>
+      <li><b>2010 to 2024: A new Nalanda</b><span>Parliament passes the Nalanda University Act, and a new campus opens near Rajgir in 2024.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="library" class="alt">
+  <div class="wrap">
+    <h2>Dharmaganj: the library of nine storeys</h2>
+    <p class="lead">Nalanda's library was a complex called Dharmaganj, "the marketplace of truth". Later Tibetan sources describe three great buildings.</p>
+    <div class="lib">
+      <article><h3>Ratnasagara</h3><em>"Ocean of Jewels"</em>Held manuscripts on sacred texts and teachings, copied by hand by monks.</article>
+      <article><h3>Ratnodadhi</h3><em>"Sea of Jewels"</em>The tallest of the three, said to rise nine storeys, and the home of the most precious scriptures.</article>
+      <article><h3>Ratnaranjaka</h3><em>"Delighter of Jewels"</em>Completed the trio, with works on many subjects beyond religion.</article>
+    </div>
+    <p style="margin-top:1.5rem">These details come from later traditional accounts, so treat the exact names and heights as tradition rather than proven fact. What is certain is that Nalanda held a very large collection of manuscripts, and that most of them were lost.</p>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="wrap">
+    <h2>What did they study?</h2>
+    <p>Pick a subject.</p>
+    <div class="tabs" role="tablist" aria-label="Subjects at Nalanda">
+      <button role="tab" aria-selected="true" data-k="phil">Philosophy</button>
+      <button role="tab" aria-selected="false" data-k="logic">Logic & debate</button>
+      <button role="tab" aria-selected="false" data-k="med">Medicine</button>
+      <button role="tab" aria-selected="false" data-k="sky">Astronomy & maths</button>
+      <button role="tab" aria-selected="false" data-k="lang">Grammar & languages</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </div>
+</section>
+
+<section id="voices" class="dark">
+  <div class="wrap">
+    <h2>Voices from Nalanda</h2>
+    <div class="cols">
+      <div>
+        <h3 style="color:var(--lotus);font-size:1.4rem">Xuanzang (Hiuen Tsang)</h3>
+        <p>A Chinese monk who travelled to India and spent years at Nalanda in the 7th century. He described the order of its daily life, the discipline of its monks and the size of its community, and carried hundreds of texts back to China.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--lotus);font-size:1.4rem">Yijing (I-tsing)</h3>
+        <p>Another Chinese pilgrim, who studied there in the late 7th century. His writings are a main source for how the monasteries were run, from rules of conduct to bathing and mealtimes.</p>
+      </div>
+    </div>
+    <blockquote>Nalanda's real legacy is a habit: gather in one place, argue carefully, write it down, and pass it on.<cite>A summary of the idea behind the university, not a historical quotation</cite></blockquote>
+  </div>
+</section>
+
+<section id="visit" class="alt">
+  <div class="wrap">
+    <h2>Visiting the ruins</h2>
+    <p class="lead">The excavated site spreads across a large, quiet park of brick foundations, courtyards and stupas.</p>
+    <div class="visit">
+      <div><h3>Where</h3>Near Bihar Sharif in the Nalanda district, about 90 km from Patna and 12 km from Rajgir.</div>
+      <div><h3>Don't miss</h3>The Sariputta Stupa, the rows of monk cells in the monasteries and the great temple platform.</div>
+      <div><h3>Also see</h3>The Nalanda Archaeological Museum nearby, and Rajgir's hills and hot springs.</div>
+      <div><h3>Best time</h3>October to March, when it is cool enough to walk the whole site. Check current opening hours and tickets before you go.</div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Made as an educational page about Nalanda. Dates and figures follow commonly cited historical accounts, and some details, especially about the library and the end of Nalanda, are still debated by historians.</div></footer>
+
+<script>
+const data={
+ phil:["Philosophy","Madhyamaka and Yogacara, two great schools of Mahayana Buddhist thought, were taught here. Scholars such as Nagarjuna's followers and Dharmakirti's tradition shaped how these ideas spread across Asia."],
+ logic:["Logic and debate","Debate was the main exam of the mind. Students trained to defend a position, spot weak arguments and answer opponents in front of an audience."],
+ med:["Medicine","Medical learning was part of monastic study. Healing, diet and the care of the sick were taught alongside Buddhist ethics."],
+ sky:["Astronomy and mathematics","The mathematician Aryabhata is traditionally linked with the region and is sometimes said to have headed the university. Evidence for his exact role is limited."],
+ lang:["Grammar and languages","Sanskrit grammar, composition and translation were essential. Foreign students learned Sanskrit to read the texts they would carry home."]
+};
+const panel=document.getElementById('panel');
+function show(k){panel.innerHTML='<h3>'+data[k][0]+'</h3><p>'+data[k][1]+'</p>'}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  show(b.dataset.k);
+}));
+show('phil');
+</script>
+</body>
+</html>
